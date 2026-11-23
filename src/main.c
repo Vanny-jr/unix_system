@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "parser.h"
+#include "builtins.h"
 
 // Set maximum character length and maximum number of command and arguments accepted
 #define  MAX_LINE 1024
@@ -27,9 +28,14 @@ int main(void)
         }
 
         // Temporary verification
-        for (int i = 0; args[i] != NULL; i++) {
-            printf("args[%d]: \"%s\"\n", i, args[i]);
+        // for (int i = 0; args[i] != NULL; i++) {
+        //     printf("args[%d]: \"%s\"\n", i, args[i]);
+        // }
+
+        if (hanlde_builtin(args)) {
+            continue;
         }
+        printf("External command: %s\n", args[0]);
     }
     return 0;
 }
