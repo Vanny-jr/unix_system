@@ -28,7 +28,7 @@ int main(void)
 
         // Temporary verification
         for (int i = 0; args[i] != NULL; i++) {
-            printf("args[%d]: \ "%s\"\n", i, args[i]);
+            printf("args[%d]: \"%s\"\n", i, args[i]);
         }
     }
     return 0;

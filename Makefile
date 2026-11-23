@@ -1,15 +1,15 @@
 CC = gcc
 
-// Configure strict compilation rules tailored for building a Unix shell
-CFLAGS = -Walls -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -g -Iinclude
+# Configure strict compilation rules tailored for building a Unix shell
+CFLAGS = -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -g -Iinclude
 
 # List all .c source file
-SRCS = src/main.c
+SRCS = src/main.c src/parse.c
 # Specifies the output path and name of compiled binary
 TARGET = build/mysh
 
 
-// Create rules 
+# Create rules 
 all: $(TARGET)
 
 $(TARGET): $(SRCS)
