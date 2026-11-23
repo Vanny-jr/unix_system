@@ -32,7 +32,7 @@ int main(void)
         //     printf("args[%d]: \"%s\"\n", i, args[i]);
         // }
 
-        if (hanlde_builtin(args)) {
+        if (handle_builtin(args)) {
             continue;
         }
         printf("External command: %s\n", args[0]);

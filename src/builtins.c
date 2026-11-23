@@ -13,7 +13,7 @@ int handle_builtin(char **args) {
     if (strcmp(args[0], "exit") == 0) {
         int status = 0;
         if (args[1] != NULL) {
-            status = atoi(agrs[1]); // Convert string to int
+            status = atoi(args[1]); // Convert string to int
         }       
         exit(status);
     }
@@ -37,7 +37,7 @@ int handle_builtin(char **args) {
         if (path == NULL) {
             path = getenv("HOME");
             if (path != NULL) {
-                fprintf(stderr, "cd: HOME not set\n")
+                fprintf(stderr, "cd: HOME not set\n");
                 return 1;
             }
         }
