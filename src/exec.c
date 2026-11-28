@@ -13,8 +13,8 @@ void execute_command(char **args) {
     }
     
     if (pid == 0) {
-        execvp(args, args);
-        perror("args");
+        execvp(args[0], args);
+        perror(args[0]);
         _exit(127);
     }
 
@@ -23,7 +23,6 @@ void execute_command(char **args) {
         waitpid(pid, &status, 0);
         if ((waitpid(pid, &status, 0)) == -1) {
             perror("waitpid");
-            return 1;
         }
     }
 }
