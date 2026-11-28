@@ -20,7 +20,6 @@ void execute_command(char **args) {
 
     if (pid > 0) {
         int status;
-        waitpid(pid, &status, 0);
         if ((waitpid(pid, &status, 0)) == -1) {
             perror("waitpid");
         }
